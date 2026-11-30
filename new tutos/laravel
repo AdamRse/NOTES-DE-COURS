@@ -1,0 +1,28 @@
+//Setup
+Installer sail
+    curl -s "https://laravel.build/<nom_projet>?with=mysql&devcontainer" | bash
+        Ne pas oublier de préciser <nom_projet>
+        with : optionel, il contient les modules de base à installer
+        devcontainer : optionel, pour développer dans le conteneur, pour avoir les modules en cohérence dans l'IDE
+Ouvrir le projet dans zed
+Zed va détecter .devcontainer et demmander s'il faut ouvrir dans le conteneur, accepter.
+    Ouvrir le projet dns le conteneur permet d'avoir accès directement à la console du conteneur dans la console de zed, et d'avoir tous les node_modules pour ne pas afficher d'erreur de code.
+On peut tester qu'on est bien dans le conteneur avec les versions souhaitées :
+    php -v
+    composer -V
+Vérifier le .env
+    Nom de l'appli
+    Base de données
+Faire la migration (sert aussi de test) :
+    Console Zed :
+        php artisan migrate
+    console PC :
+        sail php artisan migrate
+NOTE : Les commandes artisan sont précédées de sail quand on est en dehors du conteneur. on peut taper les commande sans sail si zed est a ouvert le projet dans le conteneur devcontainer.
+Application dispo sur http://localhost
+Pour installer l'interface qui se rafraichit automatiquement quand on modifie une vue :
+    npm install (sail npm install)
+    Vérifier ./vite.config.js :
+        defineConfig({plugins:[laravel({refresh: true})]})
+            refresh doit être à true
+    Ouvrir/recharger http://localhost, tester.
