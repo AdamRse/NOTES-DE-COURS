@@ -13,7 +13,7 @@ ajouter l'origine pour le transfert (affiché sur le repo vide dans github) : gi
 push le code dans la branche créée : git push -u origin master
 
 ////////////////GESTION DES CLEFS
-Générer les clés : ssh-keygen -t ed25519 -C "bakaarion3@gmail.com"
+Générer les clés : ssh-keygen -t ed25519 -C "<email>"
 vérifier que ssh-agent est actif : eval "$(ssh-agent -s)"
 ajouter la clé privée nouvellement générée à ssh-agent (Je ne sais pas pourquoi une paire de clé s'est aussi générée dans le projet, elle fonctionne aussi) : ssh-add "<chemin de la clé>\<nomClé>"
 SUR GITHUB :
